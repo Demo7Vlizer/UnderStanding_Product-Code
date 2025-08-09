@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Management Dashboard</title>
+    
+    <!-- Link to our custom styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font for better appearance -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons for better user interface -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-container">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <!-- Dashboard Home -->
+                <div class="menu-section">
+                    <h3>Main</h3>
+                    <a href="#" class="menu-item active" data-section="home">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard Home</span>
+                    </a>
+                </div>
+                
+                <!-- Product Management -->
+                <div class="menu-section">
+                    <h3>Product Management</h3>
+                    <a href="#" class="menu-item" data-section="product-codes">
+                        <i class="fas fa-code"></i>
+                        <span>Code Migration</span>
+                    </a>
+                    <a href="#" class="menu-item" data-section="marketplace">
+                        <i class="fas fa-images"></i>
+                        <span>Find Marketplace Code</span>
+                    </a>
+                    <a href="#" class="menu-item disabled" data-section="catalog">
+                        <i class="fas fa-book"></i>
+                        <span>Product Catalog</span>
+                        <span class="coming-soon">Soon</span>
+                    </a>
+                </div>
+                
+                <!-- Business Tools -->
+                <div class="menu-section">
+                    <h3>Business Tools</h3>
+                    <a href="#" class="menu-item disabled" data-section="analytics">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                        <span class="coming-soon">Soon</span>
+                    </a>
+                    <a href="#" class="menu-item disabled" data-section="reports">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Reports</span>
+                        <span class="coming-soon">Soon</span>
+                    </a>
+                    <a href="#" class="menu-item disabled" data-section="customers">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                        <span class="coming-soon">Soon</span>
+                    </a>
+                </div>
+                
+                <!-- Settings -->
+                <div class="menu-section">
+                    <h3>Settings</h3>
+                    <a href="#" class="menu-item disabled" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Preferences</span>
+                        <span class="coming-soon">Soon</span>
+                    </a>
+                    <a href="#" class="menu-item disabled" data-section="help">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help & Support</span>
+                        <span class="coming-soon">Soon</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            <!-- TOP HEADER BAR -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard Home</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-info">
+                        <span class="current-time" id="currentTime"></span>
+                        <span class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            Admin User
+                        </span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- CONTENT SECTIONS -->
+            <div class="content-wrapper">
+                
+                <!-- DASHBOARD HOME SECTION -->
+                <section id="home-section" class="content-section active">
+                    <div class="welcome-header">
+                        <h2>Welcome to Your Business Dashboard</h2>
+                        <p>Manage all your business operations from one central location</p>
+                    </div>
+                    
+                    <!-- Dashboard Cards -->
+                    <div class="dashboard-cards">
+                        <div class="dashboard-card" onclick="navigateToSection('product-codes')">
+                            <div class="card-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Product Code Migration</h3>
+                                <p>Search and manage product code migrations from old to new versions</p>
+                                <span class="card-status active">Active</span>
+                            </div>
+                            <div class="card-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card" onclick="navigateToSection('marketplace')">
+                            <div class="card-icon">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Find Marketplace Code</h3>
+                                <p>Upload images with descriptions, organize in groups, and search visually</p>
+                                <span class="card-status active">Active</span>
+                            </div>
+                            <div class="card-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card disabled">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Business Analytics</h3>
+                                <p>View detailed analytics, reports, and insights about your business</p>
+                                <span class="card-status coming-soon">Coming Soon</span>
+                            </div>
+                            <div class="card-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card disabled">
+                            <div class="card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Customer Management</h3>
+                                <p>Manage customer information, orders, and communication</p>
+                                <span class="card-status coming-soon">Coming Soon</span>
+                            </div>
+                            <div class="card-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="quick-stats">
+                        <h3>Quick Overview</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="productCount">0</span>
+                                    <span class="stat-label">Products in Database</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number">Ready</span>
+                                    <span class="stat-label">Search System Status</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number">Available</span>
+                                    <span class="stat-label">Data Import Status</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- PRODUCT CODE MIGRATION SECTION -->
+                <section id="product-codes-section" class="content-section">
+                    
+                                <!-- SEARCH SECTION - Where users search for products -->
+                    <div class="search-section">
+            <div class="search-container">
+                <h2><i class="fas fa-search"></i> Find Your Product</h2>
+                
+                <!-- Search input box -->
+                <div class="search-input-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Type product name or code (e.g., OMC-22E-K2N)"
+                        autocomplete="off"
+                    >
+                    <button id="clearSearch" class="clear-btn" title="Clear search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Search suggestions will appear here -->
+                <div id="searchSuggestions" class="suggestions-container">
+                    <!-- JavaScript will populate this with suggestions -->
+                </div>
+
+                <!-- Selected product display -->
+                <div id="selectedProduct" class="selected-product" style="display: none;">
+                    <h3>Selected Product:</h3>
+                    
+                    <!-- Main code comparison -->
+                    <div class="product-info">
+                        <div class="code-pair">
+                            <div class="old-code">
+                                <label id="oldCodeLabel">Original:</label>
+                                <div class="code-with-copy">
+                                    <span id="oldCodeDisplay"></span>
+                                    <button id="copyOldCode" class="copy-btn" title="Copy old code">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="arrow">→</div>
+                            <div class="new-code">
+                                <label id="newCodeLabel">Updated:</label>
+                                <div class="code-with-copy">
+                                    <span id="newCodeDisplay"></span>
+                                    <button id="copyNewCode" class="copy-btn" title="Copy new code">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional product information -->
+                    <div id="additionalInfo" class="additional-info">
+                        <!-- JavaScript will populate this with all other columns -->
+                    </div>
+                    
+                    <!-- Action buttons -->
+                    <div class="product-actions">
+                        <button id="copyAllInfo" class="action-btn">
+                            <i class="fas fa-clipboard"></i> Copy All Info
+                        </button>
+                        <button id="viewInTable" class="action-btn">
+                            <i class="fas fa-table"></i> View in Table
+                        </button>
+                    </div>
+                </div>
+                    </div>
+                    
+                    <!-- DATA IMPORT SECTION - Where users import Excel data -->
+                    <div class="import-section">
+            <div class="import-container">
+                <h2><i class="fas fa-file-import"></i> Import Data</h2>
+                <p class="import-description">
+                    Copy data from Excel and paste it here. You can customize column names and add as many columns as needed.
+                </p>
+
+                <!-- Import button -->
+                                                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                    <button id="importDataBtn" class="import-btn">
+                                        <i class="fas fa-plus"></i> Import New Data
+                                    </button>
+                                    <button id="clearAndImportBtn" class="import-btn" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                                        <i class="fas fa-refresh"></i> Clear & Import Fresh
+                                    </button>
+                                </div>
+
+                <!-- Import modal/popup will be created by JavaScript -->
+                <div id="importModal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-table"></i> Import Product Data</h3>
+                            <button id="closeModal" class="close-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="modal-body">
+                            <!-- Step 1: Paste data -->
+                            <div class="import-step">
+                                <h4>Step 1: Paste Your Data from Excel</h4>
+                                <textarea 
+                                    id="pasteArea" 
+                                    placeholder="Paste your Excel data here (Ctrl+V)..."
+                                    rows="8"
+                                ></textarea>
+                            </div>
+
+                            <!-- Step 2: Configure columns -->
+                            <div class="import-step">
+                                <h4>Step 2: Configure Column Names</h4>
+                                <div class="import-warning" style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 12px; border-radius: 6px; margin-bottom: 15px; color: #856404;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>Important:</strong> Only configure columns that have data. Remove unused columns using the trash icon to avoid empty columns in your table.
+                                </div>
+                                <div id="columnConfig">
+                                    <!-- JavaScript will create column configuration here -->
+                                </div>
+                                <button id="addColumn" class="add-column-btn">
+                                    <i class="fas fa-plus"></i> Add Another Column
+                                </button>
+                            </div>
+
+                            <!-- Step 3: Preview -->
+                            <div class="import-step">
+                                <h4>Step 3: Preview Data</h4>
+                                <div id="dataPreview">
+                                    <!-- JavaScript will show preview here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-footer">
+                            <button id="cancelImport" class="cancel-btn">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button id="confirmImport" class="confirm-btn">
+                                <i class="fas fa-check"></i> Import Data
+                            </button>
+                        </div>
+                    </div>
+                    </div>
+                    </div>
+                    
+                    <!-- DATA DISPLAY SECTION - Shows all imported products -->
+                    <div class="data-section">
+            <div class="data-container">
+                <h2><i class="fas fa-database"></i> Product Database</h2>
+                <div class="data-controls">
+                    <div class="data-info">
+                        <span id="dataCount">0 products loaded</span>
+                        <br>
+                        <small id="saveStatus" style="color: #666;">
+                            <i class="fas fa-info-circle"></i> Ready
+                        </small>
+                    </div>
+                                                    <div class="data-actions">
+                                    <button id="saveToFile" class="export-btn">
+                                        <i class="fas fa-save"></i> Save to File
+                                    </button>
+                                    <button id="loadFromFile" class="export-btn" style="background: linear-gradient(135deg, #38a169, #48bb78);">
+                                        <i class="fas fa-folder-open"></i> Load from File
+                                    </button>
+                                    <button id="reloadStaticData" class="export-btn" style="background: linear-gradient(135deg, #9f7aea, #805ad5);">
+                                        <i class="fas fa-sync-alt"></i> Reload Data
+                                    </button>
+                                    <button id="generateDataFile" class="export-btn" style="background: linear-gradient(135deg, #ed8936, #f56500);">
+                                        <i class="fas fa-code"></i> Generate Data File
+                                    </button>
+                                    <button id="exportData" class="export-btn">
+                                        <i class="fas fa-download"></i> Export CSV
+                                    </button>
+                                    <button id="clearAllData" class="clear-all-btn">
+                                        <i class="fas fa-trash"></i> Clear All
+                                    </button>
+                                </div>
+                </div>
+                
+                <!-- Data table -->
+                <div class="table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <!-- JavaScript will create table headers -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- JavaScript will populate table rows -->
+                        </tbody>
+                    </table>
+                    </div>
+                    </div>
+                </section>
+                
+                <!-- FIND MARKETPLACE CODE SECTION -->
+                <section id="marketplace-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-images"></i> Find Marketplace Code</h2>
+                        <p>Upload images with descriptions, organize in groups, and search visually</p>
+                    </div>
+                    
+                    <!-- Upload Section -->
+                    <div class="marketplace-upload-section">
+                        <h3><i class="fas fa-cloud-upload-alt"></i> Upload Images</h3>
+                        <div class="upload-container">
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <i class="fas fa-images upload-icon"></i>
+                                    <h4>Upload Multiple Images</h4>
+                                    <p>Drag & drop images here or click to browse</p>
+                                    <input type="file" id="imageInput" multiple accept="image/*" style="display: none;">
+                                    <button id="browseImages" class="browse-btn">
+                                        <i class="fas fa-folder-open"></i> Browse Images
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Group Configuration -->
+                            <div id="groupConfig" class="group-config" style="display: none;">
+                                <h4><i class="fas fa-layer-group"></i> Configure Group Information</h4>
+                                <div class="group-settings">
+                                    <div class="group-name-section">
+                                        <label>Group Name:</label>
+                                        <input type="text" id="groupName" placeholder="Enter group name (e.g., Kitchen Hardware)">
+                                    </div>
+                                    <div class="columns-section">
+                                        <label>Description Columns:</label>
+                                        <div id="columnsList">
+                                            <!-- JavaScript will populate columns -->
+                                        </div>
+                                        <button id="addDescColumn" class="add-column-btn">
+                                            <i class="fas fa-plus"></i> Add Description Column
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Images Preview with Description Input -->
+                                <div id="imagesPreview" class="images-preview">
+                                    <!-- JavaScript will show uploaded images with description inputs -->
+                                </div>
+                                
+                                <div class="group-actions">
+                                    <button id="addMoreImages" class="add-more-btn">
+                                        <i class="fas fa-images"></i> Add More Images
+                                    </button>
+                                    <button id="cancelGroup" class="cancel-btn">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <button id="saveGroup" class="save-btn">
+                                        <i class="fas fa-save"></i> Save Group
+                                    </button>
+                                </div>
+                                
+                                <!-- Hidden input for additional images -->
+                                <input type="file" id="additionalImageInput" multiple accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Groups Display Section -->
+                    <div class="marketplace-display-section">
+                        <div class="display-header">
+                            <h3><i class="fas fa-th-large"></i> Marketplace Groups</h3>
+                            <div class="display-controls">
+                                <div class="view-options">
+                                    <button id="gridView" class="view-btn active">
+                                        <i class="fas fa-th"></i> Grid
+                                    </button>
+                                    <button id="listView" class="view-btn">
+                                        <i class="fas fa-list"></i> List
+                                    </button>
+                                </div>
+                                <div class="search-marketplace">
+                                    <input type="text" id="marketplaceSearch" placeholder="Search groups or descriptions...">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="groupsContainer" class="groups-container">
+                            <!-- JavaScript will populate groups here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Data Management -->
+                    <div class="marketplace-data-section">
+                        <h3><i class="fas fa-database"></i> Marketplace Data Management</h3>
+                        <div class="data-controls">
+                            <div class="data-info">
+                                <span id="marketplaceCount">0 groups loaded</span>
+                                <br>
+                                <small id="marketplaceSaveStatus" style="color: #666;">
+                                    <i class="fas fa-info-circle"></i> Ready
+                                </small>
+                            </div>
+                            <div class="data-actions">
+                                <button id="exportMarketplace" class="export-btn">
+                                    <i class="fas fa-download"></i> Export Data
+                                </button>
+                                <button id="importMarketplace" class="import-btn">
+                                    <i class="fas fa-upload"></i> Import Data
+                                </button>
+                                <button id="clearMarketplace" class="clear-all-btn">
+                                    <i class="fas fa-trash"></i> Clear All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loadingIndicator" class="loading" style="display: none;">
+        <div class="spinner"></div>
+        <span>Processing...</span>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="imageZoomModal" class="modal" style="display: none;">
+        <div class="zoom-modal-content">
+            <div class="zoom-header">
+                <h3 id="zoomImageTitle">Image Preview</h3>
+                <button id="closeZoomModal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="zoom-body">
+                <img id="zoomImage" src="" alt="Zoomed image">
+                <div id="zoomImageInfo" class="zoom-info">
+                    <!-- Image information will be populated here -->
+                </div>
+            </div>
+            <div class="zoom-actions">
+                <button id="downloadImage" class="action-btn">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button id="copyImageInfo" class="action-btn">
+                    <i class="fas fa-clipboard"></i> Copy Info
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error messages -->
+    <div id="messageContainer" class="message-container">
+        <!-- JavaScript will show messages here -->
+    </div>
+
+    <!-- Link to our data file - MUST be loaded first -->
+    <script src="data.js"></script>
+    <!-- Static marketplace data (if available) - load before main script -->
+    <script src="marketplace-data.js"></script>
+    <!-- Link to our JavaScript file - MUST be at the bottom -->
+    <script src="script.js"></script>
+</body>
+</html>
+

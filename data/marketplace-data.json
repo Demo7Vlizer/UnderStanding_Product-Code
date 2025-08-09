@@ -1,0 +1,109 @@
+{
+  "marketplaceGroups": [
+    {
+      "id": 1754701748774,
+      "name": "TEST",
+      "created": "2025-08-09T01:09:08.774Z",
+      "columns": [
+        "Product Name"
+      ],
+      "images": [
+        {
+          "id": 1754701667337,
+          "name": "1.jpg",
+          "size": 83263,
+          "descriptions": {
+            "Product Name": "LCD"
+          },
+          "descriptionRows": [
+            {
+              "Product Name": "LCD"
+            },
+            {
+              "Product Name": "LED"
+            },
+            {
+              "Product Name": "REMOTE"
+            }
+          ],
+          "fileUrl": "uploads/1.jpg"
+        },
+        {
+          "id": 1754701684696,
+          "name": "1A.jpg",
+          "size": 194176,
+          "descriptions": {
+            "Product Name": "LCD1223"
+          },
+          "descriptionRows": [
+            {
+              "Product Name": "LCD1223"
+            },
+            {
+              "Product Name": "LED234"
+            },
+            {
+              "Product Name": "REMOTE979"
+            }
+          ],
+          "fileUrl": "uploads/1A.jpg"
+        }
+      ]
+    },
+    {
+      "id": 1754701850000,
+      "name": "2nd group",
+      "created": "2025-01-09T02:15:30.000Z",
+      "columns": [
+        "Product Name"
+      ],
+      "images": [
+        {
+          "id": 1754701850001,
+          "name": "2B.png",
+          "size": 95000,
+          "descriptions": {
+            "Product Name": "DVD"
+          },
+          "descriptionRows": [
+            {
+              "Product Name": "NSK"
+            },
+            {
+              "Product Name": "PLS"
+            },
+            {
+              "Product Name": "ZOZ"
+            }
+          ],
+          "fileUrl": "uploads/2B.png"
+        },
+        {
+          "id": 1754701850002,
+          "name": "2A.png",
+          "size": 87500,
+          "descriptions": {
+            "Product Name": "LCD1223"
+          },
+          "descriptionRows": [
+            {
+              "Product Name": "NSK943"
+            },
+            {
+              "Product Name": "ZOZ"
+            },
+            {
+              "Product Name": "PLS"
+            },
+            {
+              "Product Name": "DVD20" 
+            }
+          ],
+          "fileUrl": "uploads/2A.png"
+        }
+      ]
+    }
+  ]
+}
+
+
